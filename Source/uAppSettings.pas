@@ -46,7 +46,7 @@ begin
   aParams.add('Database=C:\Users\Public\Documents\Embarcadero\Studio\37.0\Samples\Data\dbdemos.gdb');
   aParams.add('Server=Localhost');
   aParams.add('Port=3050');
-  aParams.add('Pooling=True');
+  aParams.add('Pooled=True');
 
 
 end;
