@@ -89,12 +89,15 @@ procedure TForm1.SearchBox1InvokeSearch(Sender: TObject);
 begin
   var lCustNo : integer := StrToIntDef(SearchBox1.Text, 0);
   var lCustomer : TCustomer;
+
+   //two ways of asking a dictionary
+
   if fCustomerDict.TryGetValue(lCustNo, lCustomer) then
     ShowMessage(lCustomer.ToDebugString);
 
 
   try
-    lCustomer := fCustomerDict[lCustNo];
+    lCustomer := fCustomerDict[lCustNo];  //will raise an aexception if not found
     ShowMessage(lCustomer.ToDebugString);
   except on EListError do
     ShowMessage('Customer not found');

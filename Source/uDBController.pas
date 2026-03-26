@@ -18,11 +18,12 @@ type
     procedure DataModuleCreate(Sender: TObject);
   strict private
    class var FInstance : TdbController;
+   class destructor Destroy;
 
   private
     { Private declarations }
     function IsConnectionDefined: Boolean;
-    function GetConnectionDefName: String;
+    function GetConnectionDefName: String;  //By having a connection definition name, it's possible to have pooled connections
     function GetDriverName: String;
 
 
@@ -34,12 +35,12 @@ type
     procedure ReturnConnectionToPool(aQuery: TFDQuery); overload;
     procedure ReturnConnectionToPool(aConnection: TFDCustomConnection); overload;
 
-    class destructor Destroy;
+
     class function Shared : TdbController;
   end;
 
-var
-  dbController: TdbController;
+//var
+//  dbController: TdbController;
 
 implementation
 
