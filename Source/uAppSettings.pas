@@ -9,8 +9,9 @@ Type
   TAppSettings = class(TObject)
    strict private
     class var FInstance: TAppSettings;
+     class destructor Destroy;
    public
-    class destructor Destroy;
+
     class function Shared : TAppSettings;
     procedure LoadConnectionParams(aParams: TStrings);
     function ConnectionDefName : String;
